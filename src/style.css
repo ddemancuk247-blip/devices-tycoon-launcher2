@@ -1,1 +1,233 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
 
+body {
+  background: radial-gradient(circle at top right, #1b2238, #0d0f17 70%);
+  color: #ffffff;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #2a314a;
+}
+
+.titlebar {
+  height: 36px;
+  background: rgba(13, 15, 23, 0.9);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1f2538;
+}
+
+.titlebar-drag {
+  -webkit-app-region: drag;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #7c89b0;
+}
+
+.window-controls {
+  display: flex;
+  height: 100%;
+}
+
+.window-controls button {
+  width: 44px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: #9aa5c7;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.window-controls button:hover {
+  background: #232a42;
+  color: #fff;
+}
+
+#close-btn:hover {
+  background: #e81123;
+  color: #fff;
+}
+
+.main-container {
+  flex: 1;
+  padding: 28px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.game-badge {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #ffffff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.news-panel {
+  background: rgba(20, 25, 40, 0.75);
+  border: 1px solid #262f4a;
+  border-radius: 10px;
+  padding: 18px 22px;
+  height: 210px;
+  display: flex;
+  flex-direction: column;
+}
+
+.news-panel h3 {
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+.news-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 6px;
+}
+
+.news-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.news-list::-webkit-scrollbar-thumb {
+  background: #2f3b5e;
+  border-radius: 4px;
+}
+
+.news-item {
+  background: rgba(15, 18, 30, 0.6);
+  padding: 12px 14px;
+  border-radius: 6px;
+  border-left: 3px solid #38bdf8;
+}
+
+.news-date {
+  font-size: 11px;
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.news-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 2px 0 4px;
+}
+
+.news-item p {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+.footer-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: rgba(16, 20, 32, 0.9);
+  padding: 16px 20px;
+  border-radius: 10px;
+  border: 1px solid #242c44;
+}
+
+.progress-section {
+  flex: 1;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+}
+
+#version-text {
+  color: #64748b;
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: #1e2538;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  transition: width 0.2s ease;
+}
+
+.action-btn {
+  min-width: 190px;
+  height: 50px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.35);
+  transition: transform 0.15s, filter 0.2s;
+}
+
+.action-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.action-btn:disabled {
+  background: #283046;
+  color: #64748b;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.action-btn.play-ready {
+  background: linear-gradient(135deg, #059669, #10b981);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+}
