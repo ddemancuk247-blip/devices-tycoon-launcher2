@@ -1,0 +1,37 @@
+name: Build Windows Launcher
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Завантаження коду репозиторію
+        uses: actions/checkout@v4
+
+      - name: Встановлення Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Встановлення залежностей
+        run: npm install
+
+      - name: Збірка портативного Launcher.exe
+        run: npm run build
+
+      - name: Публікація Launcher.exe у Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Launcher Build #${{ github.run_number }}
+          files: dist/Launcher.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
