@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "downloadUrl": "https://github.com/ddemancuk247-blip/devices-tycoon-launcher/releases/download/game-v1/game.zip",
+  "news": [
+    {
+      "date": "03.12.2026",
+      "title": "Реліз Devices Tycoon 1.0!",
+      "text": "Ласкаво просимо до офіційного лаунчера. Завантажуйте гру та починайте розробку власних пристроїв."
+    }
+  ],
+  "checksums": {
+    "DevicesTycoon.exe": "вставте_сюди_sha256_хеш_вашого_exe_файлу"
+  }
+}
