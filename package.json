@@ -1,0 +1,35 @@
+{
+  "name": "devices-tycoon-launcher",
+  "version": "1.0.0",
+  "description": "Офіційний лаунчер для Devices Tycoon",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.10"
+  },
+  "devDependencies": {
+    "electron": "^28.2.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.devicestycoon.launcher",
+    "productName": "DevicesTycoonLauncher",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Launcher.exe"
+    }
+  }
+}
